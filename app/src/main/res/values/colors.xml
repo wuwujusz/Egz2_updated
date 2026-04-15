@@ -1,0 +1,5 @@
+<resources>
+    <color name="greenButton">#2E7D32</color>
+    <color name="redButton">#C62828</color>
+    <color name="itemBackground">#E0E0E0</color>
+</resources>
