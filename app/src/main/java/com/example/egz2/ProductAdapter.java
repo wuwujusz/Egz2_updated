@@ -3,6 +3,7 @@ package com.example.egz2;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
@@ -13,6 +14,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
     private List<Product> productList;
 
+
     public ProductAdapter(List<Product> productList) {
         this.productList = productList;
     }
@@ -21,12 +23,16 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
         TextView name;
         TextView quantity;
+        ImageButton btnDelete;
+        TextView category;
 
         public ViewHolder(View itemView) {
             super(itemView);
 
             name = itemView.findViewById(R.id.productName);
             quantity = itemView.findViewById(R.id.productQuantity);
+            btnDelete = itemView.findViewById(R.id.btnDelete);
+            category = itemView.findViewById(R.id.productCategory);
         }
     }
 
@@ -46,10 +52,32 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
         holder.name.setText(product.getName());
         holder.quantity.setText("Ilość: " + product.getQuantity());
+        holder.category.setText("Kategoria: " + product.getCategory());
+
+        holder.btnDelete.setOnClickListener(v -> {
+
+            if(listener != null){
+                listener.onDeleteClick(product);
+            }
+
+        });
     }
 
     @Override
     public int getItemCount() {
         return productList.size();
     }
+
+    public interface OnDeleteClickListener {
+        void onDeleteClick(Product product);
+    }
+
+    private OnDeleteClickListener listener;
+
+    public ProductAdapter(List<Product> productList, OnDeleteClickListener listener) {
+        this.productList = productList;
+        this.listener = listener;
+    }
 }
+
+

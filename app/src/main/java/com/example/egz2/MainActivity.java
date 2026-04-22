@@ -4,19 +4,15 @@ import android.database.Cursor;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import java.util.ArrayList;
 import java.util.List;
+import com.example.egz2.DatabaseHelper;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -28,6 +24,9 @@ public class MainActivity extends AppCompatActivity {
     List<Product> productList;
 
     DatabaseHelper databaseHelper;
+
+    Spinner spinnerCategory;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,12 +40,19 @@ public class MainActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.productsRecyclerView);
 
+        spinnerCategory = findViewById(R.id.spinnerCategory);
+
+
         databaseHelper = new DatabaseHelper(this);
 
         productList = new ArrayList<>();
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new ProductAdapter(productList);
+        adapter = new ProductAdapter(productList, product -> {
+            databaseHelper.deleteProduct(product.getId());
+            loadProducts();
+        });
+
         recyclerView.setAdapter(adapter);
 
         loadProducts();
@@ -60,6 +66,7 @@ public class MainActivity extends AppCompatActivity {
 
         String name = productNameInput.getText().toString();
         String quantityText = quantityInput.getText().toString();
+        String category = spinnerCategory.getSelectedItem().toString();
 
         if (name.isEmpty()) {
             Toast.makeText(this, getString(R.string.error_empty_name), Toast.LENGTH_SHORT).show();
@@ -73,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        databaseHelper.addProduct(name, quantity);
+        databaseHelper.addProduct(name, quantity, category);
 
         productNameInput.setText("");
         quantityInput.setText("");
@@ -92,8 +99,9 @@ public class MainActivity extends AppCompatActivity {
             int id = cursor.getInt(0);
             String name = cursor.getString(1);
             int quantity = cursor.getInt(2);
+            String category = cursor.getString(3);
 
-            productList.add(new Product(id, name, quantity));
+            productList.add(new Product(id, name, quantity, category));
         }
 
         adapter.notifyDataSetChanged();

@@ -15,7 +15,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "shopping.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -27,7 +27,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE products (" +
                 "_id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "name TEXT," +
-                "quantity INTEGER)");
+                "quantity INTEGER," +
+                "category TEXT DEFAULT 'Inne')");
     }
 
     @Override
@@ -37,13 +38,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public void addProduct(String name, int quantity) {
+    public void addProduct(String name, int quantity, String category) {
 
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
 
         values.put("name", name);
         values.put("quantity", quantity);
+        values.put("category", category);
 
         db.insert("products", null, values);
     }
@@ -56,5 +58,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public void deleteAll() {
         SQLiteDatabase db = this.getWritableDatabase();
         db.execSQL("DELETE FROM products");
+    }
+
+    public void deleteProduct(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("products", "_id=?", new String[]{String.valueOf(id)});
     }
 }

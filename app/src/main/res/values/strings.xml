@@ -13,4 +13,13 @@
     <string name="dialog_message">Czy na pewno chcesz usunąć wszystkie produkty?</string>
     <string name="yes">TAK</string>
     <string name="cancel">ANULUJ</string>
+
+    <string-array name="product_categories">
+        <item>Nabiał</item>
+        <item>Pieczywo</item>
+        <item>Warzywa</item>
+        <item>Owoce</item>
+        <item>Mięso</item>
+        <item>Inne</item>
+    </string-array>
 </resources>
